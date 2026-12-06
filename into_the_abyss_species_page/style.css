@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --background: #041a25;
+  --panel: #0d2936;
+  --panel-hover: #123441;
+  --text: #e9f3f6;
+  --muted: #8ca5b0;
+  --mint: #83e4d2;
+  --border: rgba(163, 194, 204, 0.13);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 400;
+}
+.navbar {
+  height: 51px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4.9%;
+  gap: 24px;
+}
+.brand {
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  min-width: 100px;
+}
+.brand span { color: var(--mint); font-size: 6px; letter-spacing: 1.2px; }
+.brand strong { font-size: 15px; font-weight: 600; letter-spacing: -.4px; margin-top: 3px; }
+.nav-links { display: flex; align-items: center; gap: 31px; height: 100%; }
+.nav-links a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #a9bbc3;
+  font-size: 9px;
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--mint); }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 11px; left: 0; right: 0;
+  height: 1px; background: var(--mint);
+}
+.search-box {
+  width: 112px; height: 25px; border-radius: 6px; background: #0a2632;
+  display: flex; align-items: center; gap: 7px; padding: 0 10px;
+  color: #91a9b4; border: 1px solid rgba(255,255,255,.025);
+}
+.search-box span { font-size: 17px; line-height: 1; }
+.search-box input {
+  min-width: 0; width: 100%; border: 0; outline: 0; background: transparent;
+  color: var(--text); font: inherit; font-size: 8px;
+}
+.search-box input::placeholder { color: #91a9b4; }
+
+.page { width: 90.2%; max-width: 1400px; margin: 0 auto; }
+.intro { position: relative; padding-top: 20px; }
+.eyebrow { color: var(--mint); font-size: 7px; letter-spacing: .65px; }
+h1 { margin: 10px 0 4px; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; font-weight: 500; letter-spacing: -1.4px; }
+.intro p { margin: 0; font-size: 10px; color: #9eb2bc; }
+.side-note { position: absolute; right: 0; top: 28px; font-size: 6px; color: #8ca5b0; letter-spacing: .5px; }
+
+.catalog { margin-top: 25px; }
+.filter-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.filters { display: flex; gap: 7px; flex-wrap: wrap; }
+.filter {
+  border: 1px solid transparent; background: #0c2935; color: #91a9b4;
+  border-radius: 18px; padding: 7px 14px; font: inherit; font-size: 8px;
+  cursor: pointer; transition: background .2s, color .2s;
+}
+.filter:hover { background: var(--panel-hover); color: var(--text); }
+.filter.active { background: var(--mint); color: #07313a; }
+.count { color: #8ca5b0; font-size: 7px; }
+
+.species-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.species-card {
+  background: var(--panel); border-radius: 5px; overflow: hidden;
+  position: relative; transition: transform .2s, background .2s;
+}
+.species-card:hover { transform: translateY(-3px); background: var(--panel-hover); }
+.species-card img { display: block; width: 100%; height: 96px; object-fit: cover; }
+.card-content { position: relative; padding: 10px 11px 12px; min-height: 69px; }
+.card-content h2 { margin: 0 0 4px; font-size: 13px; font-weight: 500; }
+.card-content p { margin: 0; color: #91a9b4; font-size: 7px; }
+.explore {
+  display: inline-flex; gap: 5px; align-items: center; margin-top: 11px;
+  text-decoration: none; color: var(--mint); font-size: 7px;
+}
+.explore:hover { color: #c3fff2; }
+.number { position: absolute; right: 11px; bottom: 12px; color: #8ca5b0; font-size: 7px; }
+.empty-message { color: var(--muted); text-align: center; font-size: 12px; padding: 25px; }
+
+.footer {
+  width: 90.2%; max-width: 1400px; margin: 38px auto 0; padding: 22px 0;
+  border-top: 1px solid var(--border); display: flex; justify-content: space-between;
+  align-items: center; color: #91a9b4; font-size: 8px;
+}
+.footer strong { color: #d8e8ed; font-size: 7px; font-weight: 600; }
+
+@media (min-width: 1000px) {
+  .species-card img { height: clamp(120px, 13vw, 190px); }
+  .card-content { padding: 14px 16px 15px; min-height: 88px; }
+  .card-content h2 { font-size: 16px; }
+  .card-content p, .explore, .number { font-size: 9px; }
+}
+@media (max-width: 650px) {
+  .navbar { padding: 0 5%; gap: 12px; }
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 8px; }
+  .nav-links a:nth-child(4) { display: none; }
+  .search-box { width: 90px; }
+  .page, .footer { width: 90%; }
+  .species-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .species-card img { height: 105px; }
+  .side-note { display: none; }
+}
+@media (max-width: 420px) {
+  .navbar { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; }
+  .brand { min-width: 75px; }
+  .nav-links { order: 3; width: 100%; justify-content: center; height: 28px; }
+  .search-box { margin-left: auto; }
+  .species-grid { grid-template-columns: 1fr; }
+  .species-card img { height: 160px; }
+  .footer { gap: 10px; flex-wrap: wrap; }
+}

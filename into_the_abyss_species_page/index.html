@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Into the Abyss | Species</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Into the Abyss home">
+      <span>INTO THE</span><strong>ABYSS</strong>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#">Home</a>
+      <a class="active" href="#">Species</a>
+      <a href="#">Ocean Zone</a>
+      <a href="#">About Us</a>
+    </nav>
+    <label class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Search" aria-label="Search species">
+    </label>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div class="eyebrow">DISCOVER MARINE LIFE</div>
+      <h1>Species</h1>
+      <p>Meet the incredible life that calls the ocean home.</p>
+      <span class="side-note">THE LIVING OCEAN</span>
+    </section>
+
+    <section class="catalog" aria-label="Marine species">
+      <div class="filter-row">
+        <div class="filters" role="group" aria-label="Filter by species category">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="Fish">Fish</button>
+          <button class="filter" data-filter="Mammals">Mammals</button>
+          <button class="filter" data-filter="Reptiles">Reptiles</button>
+          <button class="filter" data-filter="Others">Others</button>
+        </div>
+        <span id="speciesCount" class="count">6 species</span>
+      </div>
+
+      <div class="species-grid" id="speciesGrid">
+        <article class="species-card" data-category="Fish" data-name="Clownfish">
+          <img src="images/clownfish.jpg" alt="Clownfish swimming among sea anemone">
+          <div class="card-content">
+            <h2>Clownfish</h2><p>Fish / Sunlight Zone</p>
+            <a href="#" class="explore">Explore species <span>→</span></a>
+            <span class="number">01</span>
+          </div>
+        </article>
+
+        <article class="species-card" data-category="Mammals" data-name="Humpback whale">
+          <img src="images/humpback-whale.jpg" alt="Humpback whale swimming underwater">
+          <div class="card-content">
+            <h2>Humpback whale</h2><p>Mammal / Sunlight Zone</p>
+            <a href="#" class="explore">Explore species <span>→</span></a>
+            <span class="number">02</span>
+          </div>
+        </article>
+
+        <article class="species-card" data-category="Reptiles" data-name="Green sea turtle">
+          <img src="images/green-sea-turtle.jpg" alt="Green sea turtle over a coral reef">
+          <div class="card-content">
+            <h2>Green sea turtle</h2><p>Reptile / Sunlight Zone</p>
+            <a href="#" class="explore">Explore species <span>→</span></a>
+            <span class="number">03</span>
+          </div>
+        </article>
+
+        <article class="species-card" data-category="Others" data-name="Jellyfish">
+          <img src="images/jellyfish.jpg" alt="Translucent jellyfish floating in the ocean">
+          <div class="card-content">
+            <h2>Jellyfish</h2><p>Other / Twilight Zone</p>
+            <a href="#" class="explore">Explore species <span>→</span></a>
+            <span class="number">04</span>
+          </div>
+        </article>
+
+        <article class="species-card" data-category="Others" data-name="Giant squid">
+          <img src="images/giant-squid.jpg" alt="Giant squid in deep water">
+          <div class="card-content">
+            <h2>Giant squid</h2><p>Other / Twilight &amp; Midnight</p>
+            <a href="#" class="explore">Explore species <span>→</span></a>
+            <span class="number">05</span>
+          </div>
+        </article>
+
+        <article class="species-card" data-category="Fish" data-name="Anglerfish">
+          <img src="images/anglerfish.jpg" alt="Anglerfish with a glowing lure in deep sea">
+          <div class="card-content">
+            <h2>Anglerfish</h2><p>Fish / Midnight Zone</p>
+            <a href="#" class="explore">Explore species <span>→</span></a>
+            <span class="number">06</span>
+          </div>
+        </article>
+      </div>
+      <p id="emptyMessage" class="empty-message" hidden>No species found. Try another search.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>INTO THE ABYSS</strong>
+    <span>Explore. Learn. Protect.</span>
+    <span>Ocean Explorer / 2026</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
